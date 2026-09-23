@@ -102,7 +102,6 @@ foreach ($consumed as $meal) {
 
     <header>
         <div>
-            <h2>Bienvenue <?= htmlspecialchars($_SESSION['user_name']) ?></h2>
             <h1>Calendrier</h1>
             <p>Meal API</p>
         </div>
