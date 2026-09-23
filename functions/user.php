@@ -35,7 +35,19 @@ function deleteUser(PDO $db, int $user_id): bool
 function updateUser(PDO $db, int $user_id, string $name): bool
 {
     $stmt = $db->prepare("UPDATE user SET name = :name WHERE id = :user_id");
-    createLog($db, $_SESSION['user_id'], date('Y-m-d H:i:s'), 'update', 'user', $user_id);
+    createLog($db, $_SESSION['user_id'], date('Y-m-d H:i:s'), 'update', 'user', $user_id,'name');
     return $stmt->execute(['name' => $name, 'user_id' => $user_id]);
+}
+function updateTargetProtein(PDO $db, int $user_id, int $target): bool
+{
+    $stmt = $db->prepare("UPDATE user SET g_protein_target_per_day = :target WHERE id = :user_id");
+    createLog($db, $_SESSION['user_id'], date('Y-m-d H:i:s'), 'update', 'user', $user_id,'g_protein_target_per_day');
+    return $stmt->execute(['target' => $target, 'user_id' => $user_id]);
+}
+function updateTargetCalorie(PDO $db, int $user_id, int $target): bool
+{
+    $stmt = $db->prepare("UPDATE user SET k_calories_target_per_day = :target WHERE id = :user_id");
+    createLog($db, $_SESSION['user_id'], date('Y-m-d H:i:s'), 'update', 'user', $user_id,'k_calories_target_per_day');
+    return $stmt->execute(['target' => $target, 'user_id' => $user_id]);
 }
 ?>

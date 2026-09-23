@@ -15,6 +15,7 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['user_name'])) {
 }
 
 $currentPage = basename($_SERVER['PHP_SELF']);
+$users_info = getAllUserInfo($pdo);
 ?>
 <!DOCTYPE html>
 <html lang="fr">

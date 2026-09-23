@@ -20,15 +20,16 @@ function hardDeleteLog(PDO $db, int $log_id): bool
     return $stmt->execute(['log_id' => $log_id]);
 }
 
-function createLog(PDO $db, int $id_user, string $date_time, string $ac, string $table_name, int $table_id): bool
+function createLog(PDO $db, int $id_user, string $date_time, string $ac, string $table_name, int $table_id, string $field): bool
 {
-    $stmt = $db->prepare("INSERT INTO log (id_user, date_time, ac, table_name, table_id) VALUES (:id_user, :date_time, :ac, :table_name, :table_id)");
+    $stmt = $db->prepare("INSERT INTO log (id_user, date_time, ac, table_name, table_id, field) VALUES (:id_user, :date_time, :ac, :table_name, :table_id, :field)");
     return $stmt->execute([
         'id_user' => $id_user,
         'date_time' => $date_time,
         'ac' => $ac,
         'table_name' => $table_name,
-        'table_id' => $table_id
+        'table_id' => $table_id,
+        'field' => $field
     ]);
 }
 ?>
