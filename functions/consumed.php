@@ -5,6 +5,11 @@ function getAllConsumedMeals(PDO $db): array
     $stmt = $db->query("SELECT name, description, nbr_ppl FROM meal WHERE id IN (SELECT id_meal FROM consumed)");
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
+function getConsumedMealById(PDO $db, $id): array
+{
+    $stmt = $db->query("SELECT consumed.date_time, meal.name, meal.description FROM consumed JOIN meal ON consumed.id_meal = meal.id WHERE consumed.id = :id");
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
 function getConsumedMealsByUserId(PDO $db, int $id): array
 {
     $stmt = $db->prepare("
