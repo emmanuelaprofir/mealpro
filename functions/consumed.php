@@ -35,6 +35,7 @@ function getConsumedMealsByUserInMonth(PDO $db, int $userId, int $month, int $ye
 {
     $stmt = $db->prepare("
         SELECT
+            c.id AS consumption_id,
             m.id,
             c.date_time,
             m.name
@@ -56,8 +57,36 @@ function getConsumedMealsByUserInMonth(PDO $db, int $userId, int $month, int $ye
 }
 function createConsumption(PDO $db, $iduser, $idmeal, $datetime): array
 {
-    $stmt = $db->prepare("INSERT INTO consumed (id_user, id_meal, date_time) VALUES (:id_user, :id_meal, :date_time)");
-    return $stmt->fetch(PDO::FETCH_ASSOC);
+    $stmt = $db->prepare("
+        INSERT INTO consumed (id_user, id_meal, date_time)
+        VALUES (:id_user, :id_meal, :date_time)
+    ");
+
+    $stmt->execute([
+        'id_user' => $iduser,
+        'id_meal' => $idmeal,
+        'date_time' => $datetime
+    ]);
+
+    return [
+        'id' => (int) $db->lastInsertId(),
+        'id_user' => $iduser,
+        'id_meal' => $idmeal,
+        'date_time' => $datetime
+    ];
 }
+
+function hardDeleteConsumption(PDO $db, $id)
+{
+    $stmt = $db->prepare("
+        DELETE FROM consumed
+        WHERE id = :id
+    ");
+
+    return $stmt->execute([
+        'id' => $id
+    ]);
+}
+
 
 ?>
