@@ -34,9 +34,9 @@ $users_info = getAllUserInfo($pdo);
 <div class="page-with-sidebar">
 <header>
     <div>
-        <h2>
+        <p>
             Bienvenue <?= htmlspecialchars($_SESSION['user_name']) ?>
-        </h2>
+        </p>
         <h1>Meal API</h1>
         <p>By Hiro & Eufopla</p>
     </div>
