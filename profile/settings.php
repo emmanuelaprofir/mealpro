@@ -52,7 +52,7 @@ $calorieTarget = (int) $user_info['k_calories_target_per_day'];
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>MealPro — Paramètres</title>
-
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png">
     <link rel="stylesheet" href="../style.css">
 </head>
 

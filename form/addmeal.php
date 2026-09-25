@@ -110,7 +110,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     >
 
     <title>MealPro — Nouveau repas</title>
-
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png">
     <link
         rel="stylesheet"
         href="../style.css"

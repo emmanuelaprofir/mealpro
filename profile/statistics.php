@@ -104,7 +104,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     >
 
     <title>Statistiques - MealPro</title>
-
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png">
     <link
         rel="stylesheet"
         href="../style.css"

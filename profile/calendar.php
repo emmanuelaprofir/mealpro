@@ -196,7 +196,7 @@ $totalDaysConsumed = count($consumedByDate);
     >
 
     <title>MEALPRO // Calendrier</title>
-
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png">
     <link
         rel="stylesheet"
         href="../style.css"
