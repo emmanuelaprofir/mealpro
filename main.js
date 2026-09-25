@@ -9,7 +9,7 @@ const PROFILES = {
   },
   lapinou: {
     name: 'LAPINOU',
-    img: 'assets/img/rabbit.jpeg',
+    img: 'assets/img/rabbit.png',
     neon: '#00FF9C',
     soft: 'rgba(0,255,156,.35)',
   },

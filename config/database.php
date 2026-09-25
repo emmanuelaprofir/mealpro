@@ -1,10 +1,10 @@
 <?php
 
-$host = "127.0.0.1";
+$host = "localhost";
 $port = "8889";
 $dbname = "mealpro";
-$user = "root";
-$password = "root";
+$user = "admin";
+$password = "rootMysql";
 
 try {
     $pdo = new PDO(

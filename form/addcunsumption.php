@@ -1,25 +1,30 @@
 <?php
 
 session_start();
-
+require_once '../protection.php';
 require __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../functions/meal.php';
 
 if (!isset($_SESSION['user_id']) || !isset($_SESSION['user_name'])) {
 
     header('Location: ../login.php');
-    exit;
 
+    exit;
 }
 
 $userId = (int) $_SESSION['user_id'];
+
 $profileName = $_SESSION['user_name'];
 
-$profile = $_GET['profile'] ?? $_POST['profile'] ?? '';
+$profile =
+    $_GET['profile']
+    ?? $_POST['profile']
+    ?? '';
 
 $meals = getAllMeals($pdo);
 
 $error = null;
+
 $success = false;
 
 
@@ -29,35 +34,47 @@ $success = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $mealId = (int) ($_POST['meal_id'] ?? 0);
-    $date = trim($_POST['date'] ?? '');
-    $time = trim($_POST['time'] ?? '');
+    $mealId =
+        (int) ($_POST['meal_id'] ?? 0);
+
+    $date =
+        trim($_POST['date'] ?? '');
+
+    $time =
+        trim($_POST['time'] ?? '');
+
 
     if ($mealId <= 0) {
 
-        $error = 'Veuillez sélectionner un repas.';
+        $error =
+            'Veuillez sélectionner un repas.';
 
     } elseif ($date === '') {
 
-        $error = 'Veuillez sélectionner une date.';
+        $error =
+            'Veuillez sélectionner une date.';
 
     } elseif ($time === '') {
 
-        $error = 'Veuillez sélectionner une heure.';
+        $error =
+            'Veuillez sélectionner une heure.';
 
     } else {
 
         try {
 
             $stmt = $pdo->prepare(
-                "SELECT id FROM meal WHERE id = :id"
+                "SELECT id
+                 FROM meal
+                 WHERE id = :id"
             );
 
             $stmt->execute([
                 'id' => $mealId
             ]);
 
-            $meal = $stmt->fetch(PDO::FETCH_ASSOC);
+            $meal =
+                $stmt->fetch(PDO::FETCH_ASSOC);
 
 
             if (!$meal) {
@@ -69,18 +86,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
 
-            $dateTime = $date . ' ' . $time . ':00';
+            $dateTime =
+                $date . ' ' . $time . ':00';
 
 
             $stmt = $pdo->prepare(
-                "INSERT INTO consumed (id_user, id_meal, date_time)
-                 VALUES (:id_user, :id_meal, :date_time)"
+                "INSERT INTO consumed
+                    (id_user, id_meal, date_time)
+                 VALUES
+                    (:id_user, :id_meal, :date_time)"
             );
 
             $stmt->execute([
+
                 'id_user' => $userId,
+
                 'id_meal' => $mealId,
+
                 'date_time' => $dateTime
+
             ]);
 
 
@@ -89,7 +113,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         } catch (Throwable $e) {
 
-            $error = $e->getMessage();
+            $error =
+                $e->getMessage();
 
         }
 
@@ -98,7 +123,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 ?>
-
 
 <!DOCTYPE html>
 
@@ -113,7 +137,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>MealPro — Ajouter une consommation</title>
+    <title>
+        MealPro — Ajouter une consommation
+    </title>
 
     <link
         rel="stylesheet"
@@ -179,6 +205,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ← Calendrier
             </a>
 
+
             <a
                 href="../index.php"
                 class="secondary-action"
@@ -226,6 +253,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     >
                         Voir le calendrier
                     </a>
+
 
                     <a
                         href="addcunsumption.php"
@@ -289,6 +317,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                         </div>
 
+
                         <span class="panel-status">
                             REQUIRED
                         </span>
@@ -320,11 +349,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     value="<?= (int) $meal['id'] ?>"
                                     <?= (
                                         isset($_POST['meal_id'])
-                                        && (int) $_POST['meal_id'] === (int) $meal['id']
+                                        && (int) $_POST['meal_id']
+                                        === (int) $meal['id']
                                     ) ? 'selected' : '' ?>
                                 >
 
-                                    <?= htmlspecialchars($meal['name']) ?>
+                                    <?= htmlspecialchars(
+                                        $meal['name']
+                                    ) ?>
 
                                 </option>
 
@@ -372,6 +404,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                         </div>
 
+
                         <span class="panel-status">
                             REQUIRED
                         </span>
@@ -394,7 +427,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 name="date"
                                 required
                                 value="<?= htmlspecialchars(
-                                    $_POST['date'] ?? date('Y-m-d')
+                                    $_POST['date']
+                                    ?? $_GET['date']
+                                    ?? date('Y-m-d')
                                 ) ?>"
                             >
 
@@ -413,7 +448,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 name="time"
                                 required
                                 value="<?= htmlspecialchars(
-                                    $_POST['time'] ?? date('H:i')
+                                    $_POST['time']
+                                    ?? date('H:i')
                                 ) ?>"
                             >
 
@@ -447,6 +483,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <div class="preview-icon">
                             +
                         </div>
+
 
                         <div>
 
@@ -512,15 +549,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <div class="dashboard-footer">
 
-            <span>MEALPRO CORE</span>
+            <span>
+                MEALPRO CORE
+            </span>
 
-            <span>/</span>
+            <span>
+                /
+            </span>
 
-            <span>CONSUMPTION DATABASE</span>
+            <span>
+                CONSUMPTION DATABASE
+            </span>
 
             <span class="footer-dot"></span>
 
-            <span>SESSION ACTIVE</span>
+            <span>
+                SESSION ACTIVE
+            </span>
 
         </div>
 
@@ -530,15 +575,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <script>
 
-        const mealSelect = document.getElementById('meal_id');
-        const previewText = document.getElementById('consumption-preview-text');
+        const mealSelect =
+            document.getElementById('meal_id');
+
+        const previewText =
+            document.getElementById(
+                'consumption-preview-text'
+            );
+
 
         if (mealSelect && previewText) {
 
             function updatePreview() {
 
                 const selectedOption =
-                    mealSelect.options[mealSelect.selectedIndex];
+                    mealSelect.options[
+                        mealSelect.selectedIndex
+                    ];
+
 
                 if (!mealSelect.value) {
 
@@ -549,16 +603,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 }
 
+
                 previewText.textContent =
                     selectedOption.textContent.trim()
                     + ' sera enregistré comme consommation.';
 
             }
 
+
             mealSelect.addEventListener(
                 'change',
                 updatePreview
             );
+
 
             updatePreview();
 

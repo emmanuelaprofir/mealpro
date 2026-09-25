@@ -1,7 +1,7 @@
 <?php
 
 session_start();
-
+require_once '../protection.php';
 require_once '../config/database.php';
 require_once '../functions/meal.php';
 require_once '../functions/ingredient.php';

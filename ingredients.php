@@ -1,7 +1,7 @@
 <?php
 
 session_start();
-
+require_once 'protection.php';
 require_once 'config/database.php';
 
 require_once 'functions/meal.php';
@@ -257,14 +257,7 @@ $users_info = getAllUserInfo($pdo);
 
                             <span class="ingredient-code">
 
-                                ING /
-
-                                <?= str_pad(
-                                    (int) $ingredient['id'],
-                                    3,
-                                    '0',
-                                    STR_PAD_LEFT
-                                ) ?>
+                                ING
 
                             </span>
 
@@ -612,8 +605,7 @@ $users_info = getAllUserInfo($pdo);
 
                             <span class="ingredient-id">
 
-                                ID :
-                                <?= (int) $ingredient['id'] ?>
+                            
 
                             </span>
 

@@ -1,7 +1,7 @@
 <?php
 
 session_start();
-
+require_once '../protection.php';
 require_once '../config/database.php';
 require_once '../functions/meal.php';
 require_once '../functions/ingredient.php';
@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     /*
-     * AJOUT RAPIDE D'UNE CONSOMMATION
+     * AJOUT RAPIDE / DUPLICATION D'UNE CONSOMMATION
      */
     if (isset($_POST['add_consumption'])) {
 
@@ -80,7 +80,7 @@ $year = isset($_GET['year'])
     : (int) date('Y');
 
 /*
- * Sécurisation du mois
+ * SÉCURISATION DU MOIS
  */
 if ($month < 1) {
     $month = 12;
@@ -151,7 +151,7 @@ $consumed = getConsumedMealsByUserInMonth(
 );
 
 /*
- * Organisation par date
+ * ORGANISATION PAR DATE
  */
 $consumedByDate = [];
 
@@ -175,7 +175,7 @@ foreach ($consumed as $meal) {
 $today = date('Y-m-d');
 
 /*
- * Quelques statistiques du mois
+ * STATISTIQUES DU MOIS
  */
 $totalConsumptions = count($consumed);
 $totalDaysConsumed = count($consumedByDate);
@@ -183,6 +183,7 @@ $totalDaysConsumed = count($consumedByDate);
 ?>
 
 <!DOCTYPE html>
+
 <html lang="fr">
 
 <head>
@@ -236,7 +237,6 @@ $totalDaysConsumed = count($consumedByDate);
             display: flex;
             align-items: center;
             gap: .7rem;
-
             color: var(--green);
             font-family: 'Share Tech Mono', monospace;
             font-size: .7rem;
@@ -249,30 +249,24 @@ $totalDaysConsumed = count($consumedByDate);
             width: 7px;
             height: 7px;
             border-radius: 50%;
-
             background: var(--green);
             box-shadow: 0 0 12px var(--green);
-
             animation: calendarPulse 1.8s ease-in-out infinite;
         }
 
         .calendar-heading h1 {
             margin: 0;
-
             font-family: 'Orbitron', sans-serif;
             font-size: clamp(1.8rem, 4vw, 3rem);
             font-weight: 800;
             letter-spacing: .08em;
-
             color: var(--text);
-
             text-shadow:
                 0 0 20px rgba(0, 255, 136, .12);
         }
 
         .calendar-heading p {
             margin: 0;
-
             color: var(--text-muted);
             font-family: 'Share Tech Mono', monospace;
             font-size: .75rem;
@@ -295,22 +289,16 @@ $totalDaysConsumed = count($consumedByDate);
             align-items: center;
             justify-content: center;
             gap: .5rem;
-
             min-height: 42px;
             padding: .7rem 1rem;
-
             border: 1px solid var(--green-border);
             border-radius: 8px;
-
             background: rgba(0, 255, 136, .035);
-
             color: var(--text-soft);
-
             font-family: 'Share Tech Mono', monospace;
             font-size: .72rem;
             letter-spacing: .12em;
             text-decoration: none;
-
             transition:
                 border-color .25s ease,
                 color .25s ease,
@@ -322,12 +310,9 @@ $totalDaysConsumed = count($consumedByDate);
         .calendar-action:hover {
             color: var(--green-light);
             border-color: var(--green);
-
             background: rgba(0, 255, 136, .08);
-
             box-shadow:
                 0 0 20px rgba(0, 255, 136, .08);
-
             transform: translateY(-2px);
         }
 
@@ -335,13 +320,11 @@ $totalDaysConsumed = count($consumedByDate);
             color: #00150b;
             background: var(--green);
             border-color: var(--green);
-
             font-weight: 700;
         }
 
         .calendar-action.primary:hover {
             color: #00150b;
-
             box-shadow:
                 0 0 25px rgba(0, 255, 136, .25);
         }
@@ -359,41 +342,29 @@ $totalDaysConsumed = count($consumedByDate);
 
         .calendar-stat {
             position: relative;
-
             padding: .8rem 1rem;
-
             border: 1px solid var(--green-border);
             border-radius: 8px;
-
             background: rgba(5, 14, 9, .72);
-
             overflow: hidden;
         }
 
         .calendar-stat::after {
             content: '';
-
             position: absolute;
             left: 0;
             bottom: 0;
-
             width: 35%;
             height: 1px;
-
             background: var(--green);
-
             box-shadow: 0 0 10px var(--green);
-
             animation: statScan 3s ease-in-out infinite;
         }
 
         .calendar-stat-label {
             display: block;
-
             margin-bottom: .25rem;
-
             color: var(--text-muted);
-
             font-family: 'Share Tech Mono', monospace;
             font-size: .62rem;
             letter-spacing: .16em;
@@ -401,9 +372,7 @@ $totalDaysConsumed = count($consumedByDate);
 
         .calendar-stat-value {
             display: block;
-
             color: var(--green-light);
-
             font-family: 'Orbitron', sans-serif;
             font-size: 1.25rem;
             font-weight: 700;
@@ -415,23 +384,18 @@ $totalDaysConsumed = count($consumedByDate);
 
         .calendar-shell {
             position: relative;
-
             width: 100%;
-
             border: 1px solid var(--green-border);
             border-radius: 12px;
-
             background:
                 linear-gradient(
                     180deg,
                     rgba(8, 20, 13, .94),
                     rgba(3, 9, 6, .94)
                 );
-
             box-shadow:
                 0 20px 60px rgba(0, 0, 0, .25),
                 inset 0 1px 0 rgba(255, 255, 255, .015);
-
             overflow: hidden;
         }
 
@@ -443,11 +407,8 @@ $totalDaysConsumed = count($consumedByDate);
             display: grid;
             grid-template-columns: 48px 1fr 48px;
             align-items: center;
-
             padding: .9rem 1rem;
-
             border-bottom: 1px solid var(--green-border);
-
             background:
                 linear-gradient(
                     90deg,
@@ -460,33 +421,22 @@ $totalDaysConsumed = count($consumedByDate);
         .month-navigation {
             width: 40px;
             height: 40px;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             border: 1px solid var(--green-border);
             border-radius: 7px;
-
             background: transparent;
-
             color: var(--text-soft);
-
             font-size: 1.2rem;
-
             text-decoration: none;
-
-            transition:
-                .25s ease;
+            transition: .25s ease;
         }
 
         .month-navigation:hover {
             color: var(--green-light);
-
             border-color: var(--green);
-
             background: rgba(0, 255, 136, .08);
-
             box-shadow:
                 0 0 18px rgba(0, 255, 136, .1);
         }
@@ -497,9 +447,7 @@ $totalDaysConsumed = count($consumedByDate);
 
         .calendar-month-title span {
             display: block;
-
             color: var(--green-light);
-
             font-family: 'Orbitron', sans-serif;
             font-size: clamp(1rem, 2vw, 1.35rem);
             font-weight: 700;
@@ -509,11 +457,8 @@ $totalDaysConsumed = count($consumedByDate);
 
         .calendar-month-title small {
             display: block;
-
             margin-top: .25rem;
-
             color: var(--text-muted);
-
             font-family: 'Share Tech Mono', monospace;
             font-size: .6rem;
             letter-spacing: .2em;
@@ -526,15 +471,12 @@ $totalDaysConsumed = count($consumedByDate);
         .calendar-weekdays {
             display: grid;
             grid-template-columns: repeat(7, minmax(0, 1fr));
-
             border-bottom: 1px solid var(--green-border);
         }
 
         .calendar-weekday {
             padding: .75rem .5rem;
-
             color: var(--text-muted);
-
             font-family: 'Share Tech Mono', monospace;
             font-size: .65rem;
             font-weight: 700;
@@ -562,23 +504,20 @@ $totalDaysConsumed = count($consumedByDate);
 
         .calendar-day {
             position: relative;
-
             min-height: 125px;
             padding: .65rem;
-
             border-right: 1px solid rgba(0, 255, 136, .08);
             border-bottom: 1px solid rgba(0, 255, 136, .08);
-
             background:
                 linear-gradient(
                     135deg,
                     rgba(0, 255, 136, .008),
                     transparent 55%
                 );
-
             transition:
                 background .25s ease,
                 box-shadow .25s ease;
+            cursor: context-menu;
         }
 
         .calendar-day:nth-child(7n) {
@@ -592,13 +531,13 @@ $totalDaysConsumed = count($consumedByDate);
                     rgba(0, 255, 136, .045),
                     rgba(0, 255, 136, .01)
                 );
-
             box-shadow:
                 inset 0 0 25px rgba(0, 255, 136, .025);
         }
 
         .calendar-day.empty {
             background: rgba(0, 0, 0, .12);
+            cursor: default;
         }
 
         /*
@@ -609,30 +548,21 @@ $totalDaysConsumed = count($consumedByDate);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-
             width: 29px;
             height: 29px;
-
             margin-bottom: .45rem;
-
             border: 1px solid transparent;
             border-radius: 6px;
-
             color: var(--text-muted);
-
             font-family: 'Orbitron', sans-serif;
             font-size: .7rem;
             font-weight: 700;
-
-            transition:
-                .25s ease;
+            transition: .25s ease;
         }
 
         .calendar-day:hover .calendar-day-number {
             color: var(--green-light);
-
             border-color: var(--green-border);
-
             background: rgba(0, 255, 136, .05);
         }
 
@@ -647,20 +577,16 @@ $totalDaysConsumed = count($consumedByDate);
                     rgba(0, 255, 136, .055),
                     rgba(0, 255, 136, .012)
                 );
-
             box-shadow:
                 inset 0 0 35px rgba(0, 255, 136, .035);
         }
 
         .calendar-day.today .calendar-day-number {
             color: #00150b;
-
             background: var(--green);
             border-color: var(--green);
-
             box-shadow:
                 0 0 15px rgba(0, 255, 136, .2);
-
             animation: todayGlow 2s ease-in-out infinite;
         }
 
@@ -670,38 +596,27 @@ $totalDaysConsumed = count($consumedByDate);
 
         .calendar-event {
             position: relative;
-
             display: flex;
             align-items: center;
             gap: .4rem;
-
             width: 100%;
-
             margin-bottom: .35rem;
             padding: .45rem .5rem;
-
             border: 1px solid rgba(0, 255, 136, .16);
             border-left: 2px solid var(--green);
-
             border-radius: 5px;
-
             background:
                 linear-gradient(
                     90deg,
                     rgba(0, 255, 136, .09),
                     rgba(0, 255, 136, .025)
                 );
-
             color: var(--green-light);
-
             font-family: 'Share Tech Mono', monospace;
             font-size: .65rem;
             line-height: 1.2;
-
             cursor: context-menu;
-
             overflow: visible;
-
             transition:
                 transform .2s ease,
                 border-color .2s ease,
@@ -711,34 +626,25 @@ $totalDaysConsumed = count($consumedByDate);
 
         .calendar-event::before {
             content: '';
-
             width: 5px;
             height: 5px;
-
             flex: 0 0 auto;
-
             border-radius: 50%;
-
             background: var(--green);
-
             box-shadow:
                 0 0 8px var(--green);
         }
 
         .calendar-event:hover {
             z-index: 20;
-
             transform: translateX(3px);
-
             border-color: var(--green);
-
             background:
                 linear-gradient(
                     90deg,
                     rgba(0, 255, 136, .16),
                     rgba(0, 255, 136, .045)
                 );
-
             box-shadow:
                 0 0 18px rgba(0, 255, 136, .08);
         }
@@ -749,66 +655,46 @@ $totalDaysConsumed = count($consumedByDate);
 
         .meal-tooltip {
             position: absolute;
-
             left: 50%;
             bottom: calc(100% + 9px);
-
             width: max-content;
             min-width: 150px;
             max-width: 220px;
-
             padding: .65rem .75rem;
-
             transform:
                 translate(-50%, 5px)
                 scale(.96);
-
             transform-origin: bottom center;
-
             opacity: 0;
             visibility: hidden;
-
             border: 1px solid var(--green-border);
             border-radius: 7px;
-
             background:
                 rgba(3, 9, 6, .97);
-
             color: var(--text-soft);
-
             font-family: 'Share Tech Mono', monospace;
             font-size: .65rem;
             line-height: 1.7;
-
             box-shadow:
                 0 10px 35px rgba(0, 0, 0, .35),
                 0 0 20px rgba(0, 255, 136, .08);
-
             pointer-events: none;
-
             transition:
                 opacity .2s ease,
                 transform .2s ease,
                 visibility .2s ease;
-
             z-index: 100;
         }
 
         .meal-tooltip::after {
             content: '';
-
             position: absolute;
-
             left: 50%;
             top: 100%;
-
             width: 8px;
             height: 8px;
-
             transform: translate(-50%, -4px) rotate(45deg);
-
             background: rgba(3, 9, 6, .97);
-
             border-right: 1px solid var(--green-border);
             border-bottom: 1px solid var(--green-border);
         }
@@ -816,7 +702,6 @@ $totalDaysConsumed = count($consumedByDate);
         .calendar-event:hover .meal-tooltip {
             opacity: 1;
             visibility: visible;
-
             transform:
                 translate(-50%, 0)
                 scale(1);
@@ -828,35 +713,24 @@ $totalDaysConsumed = count($consumedByDate);
 
         .calendar-context-menu {
             display: none;
-
             position: fixed;
-
             z-index: 2000;
-
-            min-width: 190px;
-
+            min-width: 230px;
             padding: .35rem;
-
             border: 1px solid var(--green-border);
             border-radius: 9px;
-
             background:
                 rgba(3, 9, 6, .97);
-
             box-shadow:
                 0 20px 50px rgba(0, 0, 0, .45),
                 0 0 25px rgba(0, 255, 136, .08);
-
             backdrop-filter: blur(12px);
-
             animation: contextAppear .15s ease-out;
         }
 
         .calendar-context-label {
             padding: .55rem .65rem .4rem;
-
             color: var(--text-muted);
-
             font-family: 'Share Tech Mono', monospace;
             font-size: .55rem;
             letter-spacing: .15em;
@@ -866,45 +740,52 @@ $totalDaysConsumed = count($consumedByDate);
             margin: 0;
         }
 
-        .calendar-context-menu button {
+        .calendar-context-menu button,
+        .context-add-button {
             display: flex;
             align-items: center;
             gap: .55rem;
-
             width: 100%;
-
             padding: .65rem .7rem;
-
             border: none;
             border-radius: 6px;
-
             background: transparent;
-
             color: var(--text-soft);
-
             font-family: 'Share Tech Mono', monospace;
             font-size: .68rem;
             letter-spacing: .08em;
-
             text-align: left;
-
             cursor: pointer;
-
+            box-sizing: border-box;
             transition:
                 background .2s ease,
                 color .2s ease;
         }
 
-        .calendar-context-menu button:hover {
+        .calendar-context-menu button:hover,
+        .context-add-button:hover {
             color: var(--green-light);
-
             background: rgba(0, 255, 136, .08);
         }
 
         .calendar-context-menu .delete-button:hover {
             color: #ff718d;
-
             background: rgba(255, 65, 95, .08);
+        }
+
+        .context-add-button {
+            text-decoration: none;
+        }
+
+        /*
+         * CONTEXT MENU SEPARATOR
+         */
+
+        .context-separator {
+            width: calc(100% - 1rem);
+            height: 1px;
+            margin: .25rem .5rem;
+            background: rgba(0, 255, 136, .1);
         }
 
         /*
@@ -915,13 +796,9 @@ $totalDaysConsumed = count($consumedByDate);
             display: flex;
             align-items: center;
             justify-content: space-between;
-
             gap: 1rem;
-
             margin-top: 1rem;
-
             color: var(--text-muted);
-
             font-family: 'Share Tech Mono', monospace;
             font-size: .62rem;
             letter-spacing: .12em;
@@ -936,11 +813,8 @@ $totalDaysConsumed = count($consumedByDate);
         .legend-dot {
             width: 6px;
             height: 6px;
-
             border-radius: 50%;
-
             background: var(--green);
-
             box-shadow:
                 0 0 8px var(--green);
         }
@@ -950,7 +824,6 @@ $totalDaysConsumed = count($consumedByDate);
          */
 
         @keyframes calendarPulse {
-
             0%,
             100% {
                 opacity: 1;
@@ -964,7 +837,6 @@ $totalDaysConsumed = count($consumedByDate);
         }
 
         @keyframes todayGlow {
-
             0%,
             100% {
                 box-shadow:
@@ -978,7 +850,6 @@ $totalDaysConsumed = count($consumedByDate);
         }
 
         @keyframes statScan {
-
             0% {
                 transform: translateX(0);
                 opacity: .35;
@@ -996,7 +867,6 @@ $totalDaysConsumed = count($consumedByDate);
         }
 
         @keyframes contextAppear {
-
             from {
                 opacity: 0;
                 transform: scale(.95) translateY(-4px);
@@ -1039,7 +909,6 @@ $totalDaysConsumed = count($consumedByDate);
             .calendar-event {
                 font-size: .58rem;
             }
-
         }
 
         @media (max-width: 650px) {
@@ -1081,9 +950,7 @@ $totalDaysConsumed = count($consumedByDate);
 
             .calendar-event {
                 padding: .3rem;
-
                 font-size: .5rem;
-
                 border-left-width: 1px;
             }
 
@@ -1099,7 +966,6 @@ $totalDaysConsumed = count($consumedByDate);
                 flex-direction: column;
                 align-items: flex-start;
             }
-
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1117,7 +983,6 @@ $totalDaysConsumed = count($consumedByDate);
             .calendar-stat::after {
                 animation: none;
             }
-
         }
 
     </style>
@@ -1177,7 +1042,6 @@ $totalDaysConsumed = count($consumedByDate);
 
         </div>
 
-
         <!-- =====================================================
              STATS
         ====================================================== -->
@@ -1209,7 +1073,6 @@ $totalDaysConsumed = count($consumedByDate);
             </div>
 
         </div>
-
 
         <!-- =====================================================
              CALENDAR
@@ -1252,7 +1115,6 @@ $totalDaysConsumed = count($consumedByDate);
 
             </div>
 
-
             <!-- DAYS OF WEEK -->
 
             <div class="calendar-weekdays">
@@ -1287,7 +1149,6 @@ $totalDaysConsumed = count($consumedByDate);
 
             </div>
 
-
             <!-- CALENDAR GRID -->
 
             <div class="calendar-grid">
@@ -1316,12 +1177,11 @@ $totalDaysConsumed = count($consumedByDate);
 
                     <div
                         class="calendar-day <?= $isToday ? 'today' : '' ?>"
+                        data-date="<?= htmlspecialchars($date) ?>"
                     >
 
                         <span class="calendar-day-number">
-
                             <?= $day ?>
-
                         </span>
 
 
@@ -1404,7 +1264,7 @@ $totalDaysConsumed = count($consumedByDate);
             </div>
 
             <span>
-                CLIC DROIT SUR UN REPAS → ACTIONS
+                CLIC DROIT SUR UNE DATE → ACTIONS
             </span>
 
         </div>
@@ -1428,9 +1288,31 @@ $totalDaysConsumed = count($consumedByDate);
     </div>
 
 
+    <!-- AJOUTER UNE CONSOMMATION -->
+
+    <a
+        href="#"
+        id="context-add-consumption"
+        class="context-add-button"
+    >
+        + &nbsp; AJOUTER UNE CONSOMMATION
+    </a>
+
+
+    <!-- SÉPARATEUR -->
+
+    <div
+        id="context-event-separator"
+        class="context-separator"
+    ></div>
+
+
     <!-- SUPPRESSION -->
 
-    <form method="POST">
+    <form
+        method="POST"
+        id="context-delete-form"
+    >
 
         <input
             type="hidden"
@@ -1461,9 +1343,12 @@ $totalDaysConsumed = count($consumedByDate);
     </form>
 
 
-    <!-- AJOUT RAPIDE -->
+    <!-- DUPLICATION -->
 
-    <form method="POST">
+    <form
+        method="POST"
+        id="context-duplicate-form"
+    >
 
         <input
             type="hidden"
@@ -1515,6 +1400,128 @@ const contextMealId =
 const contextDate =
     document.getElementById('context-date');
 
+const contextAddConsumption =
+    document.getElementById('context-add-consumption');
+
+const contextDeleteForm =
+    document.getElementById('context-delete-form');
+
+const contextDuplicateForm =
+    document.getElementById('context-duplicate-form');
+
+const contextSeparator =
+    document.getElementById('context-event-separator');
+
+
+/*
+ * POSITIONNEMENT DU MENU
+ */
+
+function showContextMenu(event) {
+
+    contextMenu.style.display = 'block';
+
+    const menuWidth =
+        contextMenu.offsetWidth;
+
+    const menuHeight =
+        contextMenu.offsetHeight;
+
+    let x = event.clientX;
+    let y = event.clientY;
+
+
+    if (x + menuWidth > window.innerWidth) {
+
+        x =
+            window.innerWidth -
+            menuWidth -
+            10;
+
+    }
+
+
+    if (y + menuHeight > window.innerHeight) {
+
+        y =
+            window.innerHeight -
+            menuHeight -
+            10;
+
+    }
+
+
+    contextMenu.style.left =
+        Math.max(10, x) + 'px';
+
+    contextMenu.style.top =
+        Math.max(10, y) + 'px';
+
+}
+
+
+/*
+ * CLIC DROIT SUR UNE DATE
+ */
+
+document
+    .querySelectorAll('.calendar-day:not(.empty)')
+    .forEach(day => {
+
+        day.addEventListener(
+            'contextmenu',
+            function (e) {
+
+                /*
+                 * Si le clic vient directement
+                 * d'un repas, le handler du repas
+                 * prendra le relais.
+                 */
+
+                if (
+                    e.target.closest('.calendar-event')
+                ) {
+                    return;
+                }
+
+
+                e.preventDefault();
+
+                const date =
+                    this.dataset.date;
+
+
+                /*
+                 * Préparation du lien
+                 */
+
+                contextAddConsumption.href =
+                    '../form/addcunsumption.php?date=' +
+                    encodeURIComponent(date);
+
+
+                /*
+                 * On masque les actions
+                 * spécifiques à un repas.
+                 */
+
+                contextDeleteForm.style.display =
+                    'none';
+
+                contextDuplicateForm.style.display =
+                    'none';
+
+                contextSeparator.style.display =
+                    'none';
+
+
+                showContextMenu(e);
+
+            }
+        );
+
+    });
+
 
 /*
  * CLIC DROIT SUR UN REPAS
@@ -1530,6 +1537,9 @@ document
 
                 e.preventDefault();
 
+                e.stopPropagation();
+
+
                 contextConsumptionId.value =
                     this.dataset.consumptionId;
 
@@ -1540,43 +1550,53 @@ document
                     this.dataset.date;
 
 
-                contextMenu.style.display = 'block';
+                /*
+                 * Lien pour ajouter une consommation
+                 * à la même date.
+                 */
+
+                contextAddConsumption.href =
+                    '../form/addcunsumption.php?date=' +
+                    encodeURIComponent(
+                        this.dataset.date
+                    );
 
 
                 /*
-                 * Empêche le menu de sortir
-                 * de l'écran
+                 * Affichage des actions
+                 * spécifiques au repas.
                  */
 
-                const menuWidth =
-                    contextMenu.offsetWidth;
+                contextDeleteForm.style.display =
+                    'block';
 
-                const menuHeight =
-                    contextMenu.offsetHeight;
+                contextDuplicateForm.style.display =
+                    'block';
 
-                let x = e.clientX;
-                let y = e.clientY;
-
-
-                if (x + menuWidth > window.innerWidth) {
-                    x = window.innerWidth - menuWidth - 10;
-                }
-
-                if (y + menuHeight > window.innerHeight) {
-                    y = window.innerHeight - menuHeight - 10;
-                }
+                contextSeparator.style.display =
+                    'block';
 
 
-                contextMenu.style.left =
-                    Math.max(10, x) + 'px';
-
-                contextMenu.style.top =
-                    Math.max(10, y) + 'px';
+                showContextMenu(e);
 
             }
         );
 
     });
+
+
+/*
+ * CLIC SUR AJOUTER UNE CONSOMMATION
+ */
+
+contextAddConsumption.addEventListener(
+    'click',
+    function (e) {
+
+        e.stopPropagation();
+
+    }
+);
 
 
 /*
@@ -1587,7 +1607,8 @@ document.addEventListener(
     'click',
     function () {
 
-        contextMenu.style.display = 'none';
+        contextMenu.style.display =
+            'none';
 
     }
 );
@@ -1618,7 +1639,8 @@ document.addEventListener(
 
         if (event.key === 'Escape') {
 
-            contextMenu.style.display = 'none';
+            contextMenu.style.display =
+                'none';
 
         }
 

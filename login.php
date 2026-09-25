@@ -70,7 +70,7 @@ if (isset($_SESSION['user_id'])) {
            style="--neon:#00FF9C; --neon-soft:rgba(0,255,156,.35)">
             <div class="avatar-wrap">
                 <div class="avatar">
-                    <img src="assets/img/rabbit.jpeg" alt="Lapinou">
+                    <img src="assets/img/rabbit.png" alt="Lapinou">
                 </div>
                 <div class="avatar-ring"></div>
             </div>
