@@ -1,18 +1,6 @@
 
 
 const PROFILES = {
-  chatouni: {
-    name: 'CHATOUNI',
-    img: 'assets/img/cat.jpeg',
-    neon: '#FCEE0A',
-    soft: 'rgba(252,238,10,.35)',
-  },
-  lapinou: {
-    name: 'LAPINOU',
-    img: 'assets/img/rabbit.png',
-    neon: '#00FF9C',
-    soft: 'rgba(0,255,156,.35)',
-  },
 }
 
 const profilesScreen = document.getElementById('profiles')
