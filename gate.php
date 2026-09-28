@@ -16,11 +16,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $password = $_POST['password'] ?? '';
 
-    /*
-     * CHANGE CE MOT DE PASSE
-     */
-    $correctPassword = '1#eTFvHApu@p';
-
     if (hash_equals($correctPassword, $password)) {
 
         session_regenerate_id(true);
