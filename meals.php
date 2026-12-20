@@ -66,295 +66,105 @@ $users_info = getAllUserInfo($pdo);
 ?>
 
 <!DOCTYPE html>
-
 <html lang="fr">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta
         name="viewport"
-        content="width=device-width, initial-scale=1.0"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     >
-
     <title>MealPro — Repas</title>
-
     <link
         rel="stylesheet"
-        href="style.css"
+        href="style.css?v=2"
     >
-    <link rel="icon" type="image/png" href="assets/img/favicon.png">
-
+    <link rel="icon" type="image/svg+xml" href="assets/img/mark.svg">
 </head>
-
-
 <body>
-
-    <div class="scanlines"></div>
-
-    <div class="grid-bg"></div>
-
-
     <?php require_once 'sidebar.php'; ?>
-
-
     <main class="page-with-sidebar">
-
-
-        <!-- =====================================================
-             HEADER
-             ===================================================== -->
-
         <header>
-
             <div>
-
-                <p>
-                    MEALPRO / DATA
-                </p>
-
                 <h1>
                     Vos repas
                 </h1>
-
                 <p>
                     Gestion et informations nutritionnelles
                 </p>
-
             </div>
-
-
-            <div class="page-status">
-
-                <span class="status-dot"></span>
-
-                DATABASE ONLINE
-
-            </div>
-
         </header>
-
-
-        <!-- =====================================================
-             NAVIGATION
-             ===================================================== -->
-
         <div class="page-actions">
-
-            <a
-                href="index.php"
-                class="secondary-action"
-            >
-                ← Dashboard
-            </a>
-
-
-            <a
-                href="form/addmeal.php"
-                class="primary-action"
-            >
-                + Ajouter un repas
-            </a>
-
-
-            <a
-                href="form/addingredient.php"
-                class="secondary-action"
-            >
-                + Ajouter un ingrédient
-            </a>
-
+            <input id="filter" type="search" aria-label="Rechercher un repas" placeholder="Rechercher un repas…">
+            <a class="primary-action" href="form/addmeal.php">＋ Ajouter un repas</a>
         </div>
-
-
-        <!-- =====================================================
-             ERROR
-             ===================================================== -->
-
+        <p id="no-match" role="status" hidden>Aucun résultat pour cette recherche.</p>
         <?php if (isset($error)): ?>
-
             <div class="dashboard-alert">
-
                 <span>
-                    ERROR
+                    Erreur
                 </span>
-
                 <?= htmlspecialchars($error) ?>
-
             </div>
-
         <?php endif; ?>
-
-
-        <!-- =====================================================
-             TITLE
-             ===================================================== -->
-
         <div class="section-title">
-
             Liste des repas
-
             <span class="section-count">
-
                 <?= count($meals) ?>
-
-                ENREGISTREMENT<?= count($meals) > 1 ? 'S' : '' ?>
-
             </span>
-
         </div>
-
-
-        <!-- =====================================================
-             MEALS
-             ===================================================== -->
-
         <section class="meals-grid">
-
-
             <?php if (empty($meals)): ?>
-
-
                 <div class="meals-empty">
-
-                    <div class="empty-code">
-                        [ 00 / NULL ]
-                    </div>
-
                     <h2>
                         Aucun repas trouvé
                     </h2>
-
                     <p>
-                        Votre base de données ne contient
-                        actuellement aucun repas.
+                        Commencez par en ajouter un.
                     </p>
-
                     <a
                         href="form/addmeal.php"
                         class="primary-action"
                     >
                         + Créer un repas
                     </a>
-
                 </div>
-
-
             <?php else: ?>
-
-
                 <?php foreach ($meals as $meal): ?>
-
-
                     <?php
-
                     $nutriments =
                         getNutrimentForMeal(
                             $pdo,
                             $meal['id']
                         );
-
                     ?>
-
-
-                    <article class="meal-card matrix-meal-card">
-
-
-                        <!-- =================================================
-                             CARD HEADER
-                             ================================================= -->
-
-                        <div class="meal-card-header">
-
-                            <span class="meal-code">
-
-                                MEAL 
-
-                            </span>
-
-
-                            <span class="meal-indicator">
-
-                                <span></span>
-
-                                ACTIVE
-
-                            </span>
-
-                        </div>
-
-
-                        <!-- =================================================
-                             NAME
-                             ================================================= -->
-
+                    <article class="meal-card">
                         <div class="meal-main">
-
                             <h2>
-
                                 <?= htmlspecialchars(
                                     $meal['name']
                                 ) ?>
-
                             </h2>
-
-
                             <?php if (!empty($meal['description'])): ?>
-
                                 <p class="meal-description">
-
                                     <?= htmlspecialchars(
                                         $meal['description']
                                     ) ?>
-
                                 </p>
-
-                            <?php else: ?>
-
-                                <p class="meal-description empty-description">
-
-                                    Aucune description disponible.
-
-                                </p>
-
                             <?php endif; ?>
-
-
                             <div class="meal-people">
-
-                                <span>
-                                    ◉
-                                </span>
-
                                 <?= htmlspecialchars(
                                     $meal['nbr_ppl']
                                 ) ?>
-
                                 personne<?= $meal['nbr_ppl'] > 1 ? 's' : '' ?>
-
                             </div>
-
                         </div>
-
-
-                        <!-- =================================================
-                             NUTRIMENTS
-                             ================================================= -->
-
                         <div class="nutrition-grid">
-
-
                             <?php if ($nutriments['g_protein'] != 0): ?>
-
                                 <div class="nutrition-item">
-
                                     <span>
-                                        PROTÉINES
+                                        Protéines
                                     </span>
-
                                     <strong>
-
                                         <?= rtrim(
                                             rtrim(
                                                 number_format(
@@ -367,26 +177,16 @@ $users_info = getAllUserInfo($pdo);
                                             ),
                                             '.'
                                         ) ?>
-
                                         g
-
                                     </strong>
-
                                 </div>
-
                             <?php endif; ?>
-
-
                             <?php if ($nutriments['k_calories'] != 0): ?>
-
                                 <div class="nutrition-item">
-
                                     <span>
-                                        CALORIES
+                                        Calories
                                     </span>
-
                                     <strong>
-
                                         <?= rtrim(
                                             rtrim(
                                                 number_format(
@@ -399,26 +199,16 @@ $users_info = getAllUserInfo($pdo);
                                             ),
                                             '.'
                                         ) ?>
-
                                         kcal
-
                                     </strong>
-
                                 </div>
-
                             <?php endif; ?>
-
-
                             <?php if ($nutriments['g_fat'] != 0): ?>
-
                                 <div class="nutrition-item">
-
                                     <span>
-                                        LIPIDES
+                                        Lipides
                                     </span>
-
                                     <strong>
-
                                         <?= rtrim(
                                             rtrim(
                                                 number_format(
@@ -431,26 +221,16 @@ $users_info = getAllUserInfo($pdo);
                                             ),
                                             '.'
                                         ) ?>
-
                                         g
-
                                     </strong>
-
                                 </div>
-
                             <?php endif; ?>
-
-
                             <?php if ($nutriments['g_saturated_fat'] != 0): ?>
-
                                 <div class="nutrition-item">
-
                                     <span>
-                                        ACIDES GRAS SATURÉS
+                                        Acides gras saturés
                                     </span>
-
                                     <strong>
-
                                         <?= rtrim(
                                             rtrim(
                                                 number_format(
@@ -463,26 +243,16 @@ $users_info = getAllUserInfo($pdo);
                                             ),
                                             '.'
                                         ) ?>
-
                                         g
-
                                     </strong>
-
                                 </div>
-
                             <?php endif; ?>
-
-
                             <?php if ($nutriments['g_fiber'] != 0): ?>
-
                                 <div class="nutrition-item">
-
                                     <span>
-                                        FIBRES
+                                        Fibres
                                     </span>
-
                                     <strong>
-
                                         <?= rtrim(
                                             rtrim(
                                                 number_format(
@@ -495,26 +265,16 @@ $users_info = getAllUserInfo($pdo);
                                             ),
                                             '.'
                                         ) ?>
-
                                         g
-
                                     </strong>
-
                                 </div>
-
                             <?php endif; ?>
-
-
                             <?php if ($nutriments['g_carbohydrate'] != 0): ?>
-
                                 <div class="nutrition-item">
-
                                     <span>
-                                        GLUCIDES
+                                        Glucides
                                     </span>
-
                                     <strong>
-
                                         <?= rtrim(
                                             rtrim(
                                                 number_format(
@@ -527,26 +287,16 @@ $users_info = getAllUserInfo($pdo);
                                             ),
                                             '.'
                                         ) ?>
-
                                         g
-
                                     </strong>
-
                                 </div>
-
                             <?php endif; ?>
-
-
                             <?php if ($nutriments['g_sugar'] != 0): ?>
-
                                 <div class="nutrition-item">
-
                                     <span>
-                                        SUCRES
+                                        Sucres
                                     </span>
-
                                     <strong>
-
                                         <?= rtrim(
                                             rtrim(
                                                 number_format(
@@ -559,26 +309,16 @@ $users_info = getAllUserInfo($pdo);
                                             ),
                                             '.'
                                         ) ?>
-
                                         g
-
                                     </strong>
-
                                 </div>
-
                             <?php endif; ?>
-
-
                             <?php if ($nutriments['g_salt'] != 0): ?>
-
                                 <div class="nutrition-item">
-
                                     <span>
-                                        SEL
+                                        Sel
                                     </span>
-
                                     <strong>
-
                                         <?= rtrim(
                                             rtrim(
                                                 number_format(
@@ -591,102 +331,35 @@ $users_info = getAllUserInfo($pdo);
                                             ),
                                             '.'
                                         ) ?>
-
                                         g
-
                                     </strong>
-
                                 </div>
-
                             <?php endif; ?>
-
-
                         </div>
-
-
-                        <!-- =================================================
-                             DELETE
-                             ================================================= -->
-
                         <div class="meal-card-footer">
-
-
-                            <span class="meal-id">
-
-                                
-
-                            </span>
-
-
+                            <a class="secondary-action" href="form/addcunsumption.php?meal_id=<?= (int) $meal['id'] ?>">＋ Consommer</a>
                             <form
                                 method="POST"
                                 onsubmit="return confirm('Voulez-vous vraiment supprimer ce repas ?');"
                             >
-
                                 <input
                                     type="hidden"
                                     name="delete_meal_id"
                                     value="<?= (int) $meal['id'] ?>"
                                 >
-
-
                                 <button
                                     type="submit"
                                     class="delete-meal-button"
                                 >
-
-                                    SUPPRIMER
-
+                                    Supprimer
                                 </button>
-
                             </form>
-
-
                         </div>
-
-
                     </article>
-
-
                 <?php endforeach; ?>
-
-
             <?php endif; ?>
-
-
         </section>
-
-
-        <!-- =====================================================
-             FOOTER
-             ===================================================== -->
-
-        <div class="dashboard-footer">
-
-            <span>
-                MEALPRO CORE
-            </span>
-
-            <span>
-                /
-            </span>
-
-            <span>
-                <?= count($meals) ?> MEALS LOADED
-            </span>
-
-            <span class="footer-dot"></span>
-
-            <span>
-                DATABASE CONNECTED
-            </span>
-
-        </div>
-
-
     </main>
-
-
+    <script src="main.js?v=2"></script>
 </body>
-
 </html>

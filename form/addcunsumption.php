@@ -125,303 +125,133 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 
 <!DOCTYPE html>
-
 <html lang="fr">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta
         name="viewport"
-        content="width=device-width, initial-scale=1.0"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     >
-
     <title>
-        MealPro — Ajouter une consommation
+        MealPro — Enregistrer un repas
     </title>
-    <link rel="icon" type="image/png" href="../assets/img/favicon.png">
-
+    <link rel="icon" type="image/svg+xml" href="../assets/img/mark.svg">
     <link
         rel="stylesheet"
-        href="../style.css"
+        href="../style.css?v=2"
     >
-
 </head>
-
-
 <body>
-
-    <div class="scanlines"></div>
-
-    <div class="grid-bg"></div>
-
-
     <?php require_once '../sidebar.php'; ?>
-
-
     <main class="page-with-sidebar consumption-form-page">
-
-
-        <!-- HEADER -->
-
         <header>
-
-            <div>
-
-                <p>
-                    MEALPRO / CALENDAR
-                </p>
-
-                <h1>
-                    Ajouter une consommation
-                </h1>
-
-                <p>
-                    Enregistrer un repas consommé
-                </p>
-
-            </div>
-
-
-            <div class="page-status">
-
-                <span class="status-dot"></span>
-
-                DATABASE ONLINE
-
-            </div>
-
+            <a class="back" href="../profile/calendar.php">← Calendrier</a>
+            <h1>Enregistrer un repas</h1>
         </header>
-
-
-        <!-- ACTIONS -->
-
-        <div class="page-actions">
-
-            <a
-                href="../profile/calendar.php"
-                class="secondary-action"
-            >
-                ← Calendrier
-            </a>
-
-
-            <a
-                href="../index.php"
-                class="secondary-action"
-            >
-                Dashboard
-            </a>
-
-        </div>
-
-
         <?php if ($success): ?>
-
-
-            <!-- SUCCESS -->
-
             <section class="form-result success-result">
-
                 <div class="result-icon">
                     ✓
                 </div>
-
-
                 <div>
-
-                    <span class="result-label">
-                        CALENDAR / INSERT
-                    </span>
-
                     <h2>
                         Consommation ajoutée
                     </h2>
-
                     <p>
                         Le repas a été enregistré dans votre calendrier.
                     </p>
-
                 </div>
-
-
                 <div class="result-actions">
-
                     <a
                         href="../profile/calendar.php"
                         class="primary-action"
                     >
                         Voir le calendrier
                     </a>
-
-
                     <a
                         href="addcunsumption.php"
                         class="secondary-action"
                     >
                         Ajouter une autre
                     </a>
-
                 </div>
-
             </section>
-
-
         <?php else: ?>
-
-
             <?php if ($error): ?>
-
                 <div class="dashboard-alert">
-
                     <span>
-                        ERROR
+                        Erreur
                     </span>
-
                     <?= htmlspecialchars($error) ?>
-
                 </div>
-
             <?php endif; ?>
-
-
-            <!-- FORMULAIRE -->
-
             <form
                 method="POST"
                 class="consumption-form"
             >
-
                 <input
                     type="hidden"
                     name="profile"
                     value="<?= htmlspecialchars($profile) ?>"
                 >
-
-
-                <!-- REPAS -->
-
                 <section class="form-panel">
-
                     <div class="form-panel-header">
-
                         <div>
-
-                            <span class="form-panel-code">
-                                01 / MEAL
-                            </span>
-
                             <h2>
-                                Repas consommé
+                                Quel repas ?
                             </h2>
-
                         </div>
-
-
-                        <span class="panel-status">
-                            REQUIRED
-                        </span>
-
                     </div>
-
-
                     <div class="form-field">
-
                         <label for="meal_id">
-                            REPAS
+                            Repas
                         </label>
-
-
                         <select
                             id="meal_id"
                             name="meal_id"
                             required
                         >
-
                             <option value="">
                                 — Sélectionner un repas —
                             </option>
-
-
                             <?php foreach ($meals as $meal): ?>
-
                                 <option
                                     value="<?= (int) $meal['id'] ?>"
                                     <?= (
-                                        isset($_POST['meal_id'])
-                                        && (int) $_POST['meal_id']
+                                        (int) ($_POST['meal_id'] ?? $_GET['meal_id'] ?? 0)
                                         === (int) $meal['id']
                                     ) ? 'selected' : '' ?>
                                 >
-
                                     <?= htmlspecialchars(
                                         $meal['name']
                                     ) ?>
-
                                 </option>
-
                             <?php endforeach; ?>
-
                         </select>
-
                     </div>
-
-
                     <?php if (empty($meals)): ?>
-
                         <div class="form-info">
-
                             <span class="status-dot"></span>
-
-                            Aucun repas disponible dans la base.
-
+                            Aucun repas disponible.
                             <a href="addmeal.php">
                                 Créer un repas
                             </a>
-
                         </div>
-
                     <?php endif; ?>
-
                 </section>
-
-
-                <!-- DATE ET HEURE -->
-
                 <section class="form-panel">
-
                     <div class="form-panel-header">
-
                         <div>
-
-                            <span class="form-panel-code">
-                                02 / TIMESTAMP
-                            </span>
-
                             <h2>
                                 Date et heure
                             </h2>
-
                         </div>
-
-
-                        <span class="panel-status">
-                            REQUIRED
-                        </span>
-
                     </div>
-
-
                     <div class="form-grid">
-
-
                         <div class="form-field">
-
                             <label for="date">
-                                DATE
+                                Date
                             </label>
-
                             <input
                                 type="date"
                                 id="date"
@@ -433,16 +263,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     ?? date('Y-m-d')
                                 ) ?>"
                             >
-
                         </div>
-
-
                         <div class="form-field">
-
                             <label for="time">
-                                HEURE
+                                Heure
                             </label>
-
                             <input
                                 type="time"
                                 id="time"
@@ -453,177 +278,70 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     ?? date('H:i')
                                 ) ?>"
                             >
-
                         </div>
-
-
                     </div>
-
                 </section>
-
-
-                <!-- RÉSUMÉ -->
-
                 <section class="consumption-preview">
-
                     <div class="preview-header">
-
-                        <span class="form-panel-code">
-                            03 / PREVIEW
-                        </span>
-
-                        <span class="panel-status">
-                            READY
-                        </span>
-
                     </div>
-
-
                     <div class="preview-content">
-
-                        <div class="preview-icon">
-                            +
-                        </div>
-
-
                         <div>
-
                             <span>
-                                NOUVELLE CONSOMMATION
+                                Aperçu
                             </span>
-
                             <p id="consumption-preview-text">
                                 Sélectionnez un repas pour continuer.
                             </p>
-
                         </div>
-
                     </div>
-
                 </section>
-
-
-                <!-- ACTIONS -->
-
                 <div class="form-submit-area">
-
-                    <div class="form-submit-info">
-
-                        <span class="status-dot"></span>
-
-                        <span>
-                            READY TO INSERT
-                        </span>
-
-                    </div>
-
-
                     <div class="form-submit-buttons">
-
                         <a
                             href="../profile/calendar.php"
                             class="secondary-action"
                         >
-                            ANNULER
+                            Annuler
                         </a>
-
-
                         <button
                             type="submit"
                             class="primary-action form-submit-button"
                         >
-                            + AJOUTER LA CONSOMMATION
+                            Enregistrer
                         </button>
-
                     </div>
-
                 </div>
-
-
             </form>
-
-
         <?php endif; ?>
-
-
-        <!-- FOOTER -->
-
-        <div class="dashboard-footer">
-
-            <span>
-                MEALPRO CORE
-            </span>
-
-            <span>
-                /
-            </span>
-
-            <span>
-                CONSUMPTION DATABASE
-            </span>
-
-            <span class="footer-dot"></span>
-
-            <span>
-                SESSION ACTIVE
-            </span>
-
-        </div>
-
-
     </main>
-
-
     <script>
-
         const mealSelect =
             document.getElementById('meal_id');
-
         const previewText =
             document.getElementById(
                 'consumption-preview-text'
             );
-
-
         if (mealSelect && previewText) {
-
             function updatePreview() {
-
                 const selectedOption =
                     mealSelect.options[
                         mealSelect.selectedIndex
                     ];
-
-
                 if (!mealSelect.value) {
-
                     previewText.textContent =
                         'Sélectionnez un repas pour continuer.';
-
                     return;
-
                 }
-
-
                 previewText.textContent =
                     selectedOption.textContent.trim()
                     + ' sera enregistré comme consommation.';
-
             }
-
-
             mealSelect.addEventListener(
                 'change',
                 updatePreview
             );
-
-
             updatePreview();
-
         }
-
     </script>
-
 </body>
-
 </html>

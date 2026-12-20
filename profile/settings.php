@@ -46,358 +46,211 @@ $calorieTarget = (int) $user_info['k_calories_target_per_day'];
 
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>MealPro — Paramètres</title>
-    <link rel="icon" type="image/png" href="../assets/img/favicon.png">
-    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/img/mark.svg">
+    <link rel="stylesheet" href="../style.css?v=2">
 </head>
-
 <body>
-
-<div class="scanlines"></div>
-<div class="grid-bg"></div>
-
 <?php require_once '../sidebar.php'; ?>
-
 <div class="page-with-sidebar">
-
     <header class="page-header">
-
         <div>
-            <span class="page-kicker">MEALPRO / CONFIG</span>
-
             <h1>Paramètres</h1>
-
             <p class="page-subtitle">
                 Configurez vos objectifs nutritionnels.
             </p>
         </div>
-
-        <div class="page-status">
-            <span class="status-dot"></span>
-            SYSTEM ONLINE
-        </div>
-
     </header>
-
-
     <main class="settings-page">
-
         <div class="settings-heading">
-
             <div>
-                <span class="section-index">NUTRITION / TARGETS</span>
-
                 <h2>
                     Objectifs quotidiens
                 </h2>
             </div>
-
-            <div class="settings-user">
-                USER #<?= htmlspecialchars($userId) ?>
-            </div>
-
         </div>
-
-
         <section class="settings-grid">
-
-
-            <!-- PROTEINES -->
-
             <article class="setting-card">
-
                 <div class="setting-top">
-
                     <div class="setting-symbol">
                         P
                     </div>
-
                     <div class="setting-name">
-                        <span>OBJECTIF</span>
                         <h3>Protéines</h3>
                     </div>
-
-                    <div class="setting-status">
-                        <span></span>
-                        ACTIVE
-                    </div>
-
                 </div>
-
-
                 <div class="setting-main">
-
                     <?php if ($proteinTarget > 0): ?>
-
                         <span class="setting-number">
                             <?= htmlspecialchars($proteinTarget) ?>
                         </span>
-
                         <span class="setting-unit">
                             g / jour
                         </span>
-
                     <?php else: ?>
-
                         <span class="setting-number empty">
                             —
                         </span>
-
                         <span class="setting-unit">
                             non défini
                         </span>
-
                     <?php endif; ?>
-
                 </div>
-
-
                 <div class="setting-line"></div>
-
-
                 <div class="setting-actions">
-
                     <button
                         type="button"
                         class="setting-btn setting-btn-main"
                         onclick="toggleForm('protein-form')"
                     >
-                        MODIFIER
+                        Modifier
                     </button>
-
                     <?php if ($proteinTarget > 0): ?>
-
                         <form method="POST">
-
                             <button
                                 type="submit"
                                 name="delete_protein"
                                 class="setting-btn setting-btn-danger"
                                 onclick="return confirm('Supprimer l’objectif protéines ?');"
                             >
-                                SUPPRIMER
+                                Supprimer
                             </button>
-
                         </form>
-
                     <?php endif; ?>
-
                 </div>
-
-
                 <form
                     method="POST"
                     id="protein-form"
                     class="setting-edit"
                 >
-
                     <div class="edit-title">
-                        <span>EDIT / PROTEIN</span>
-
+                        <span>Protéines (g)</span>
                         <button
                             type="button"
                             onclick="toggleForm('protein-form')"
-                            class="edit-close"
+                            class="edit-close" aria-label="Fermer"
                         >
                             ×
                         </button>
                     </div>
-
                     <div class="edit-input">
-
                         <input
                             type="number"
-                            name="protein_target"
+                            name="protein_target" aria-label="Objectif quotidien"
                             min="0"
                             step="1"
                             value="<?= htmlspecialchars($proteinTarget) ?>"
                             required
                         >
-
                         <span>g / jour</span>
-
                     </div>
-
                     <button
                         type="submit"
                         name="update_protein"
                         class="edit-save"
                     >
-                        ENREGISTRER
+                        Enregistrer
                     </button>
-
                 </form>
-
             </article>
-
-
-            <!-- CALORIES -->
-
             <article class="setting-card">
-
                 <div class="setting-top">
-
                     <div class="setting-symbol calorie">
                         C
                     </div>
-
                     <div class="setting-name">
-                        <span>OBJECTIF</span>
                         <h3>Calories</h3>
                     </div>
-
-                    <div class="setting-status">
-                        <span></span>
-                        ACTIVE
-                    </div>
-
                 </div>
-
-
                 <div class="setting-main">
-
                     <?php if ($calorieTarget > 0): ?>
-
                         <span class="setting-number">
                             <?= htmlspecialchars($calorieTarget) ?>
                         </span>
-
                         <span class="setting-unit">
                             kcal / jour
                         </span>
-
                     <?php else: ?>
-
                         <span class="setting-number empty">
                             —
                         </span>
-
                         <span class="setting-unit">
                             non défini
                         </span>
-
                     <?php endif; ?>
-
                 </div>
-
-
                 <div class="setting-line"></div>
-
-
                 <div class="setting-actions">
-
                     <button
                         type="button"
                         class="setting-btn setting-btn-main"
                         onclick="toggleForm('calorie-form')"
                     >
-                        MODIFIER
+                        Modifier
                     </button>
-
                     <?php if ($calorieTarget > 0): ?>
-
                         <form method="POST">
-
                             <button
                                 type="submit"
                                 name="delete_calorie"
                                 class="setting-btn setting-btn-danger"
                                 onclick="return confirm('Supprimer l’objectif calories ?');"
                             >
-                                SUPPRIMER
+                                Supprimer
                             </button>
-
                         </form>
-
                     <?php endif; ?>
-
                 </div>
-
-
                 <form
                     method="POST"
                     id="calorie-form"
                     class="setting-edit"
                 >
-
                     <div class="edit-title">
-                        <span>EDIT / CALORIES</span>
-
+                        <span>Calories (kcal)</span>
                         <button
                             type="button"
                             onclick="toggleForm('calorie-form')"
-                            class="edit-close"
+                            class="edit-close" aria-label="Fermer"
                         >
                             ×
                         </button>
                     </div>
-
                     <div class="edit-input">
-
                         <input
                             type="number"
-                            name="calorie_target"
+                            name="calorie_target" aria-label="Objectif quotidien"
                             min="0"
                             step="1"
                             value="<?= htmlspecialchars($calorieTarget) ?>"
                             required
                         >
-
                         <span>kcal / jour</span>
-
                     </div>
-
                     <button
                         type="submit"
                         name="update_calorie"
                         class="edit-save"
                     >
-                        ENREGISTRER
+                        Enregistrer
                     </button>
-
                 </form>
-
             </article>
-
         </section>
-
+    <a class="secondary-action signout" href="../logout.php">Déconnexion</a>
     </main>
-
-
-    <footer class="dashboard-footer">
-
-        <span>MEALPRO / SETTINGS</span>
-
-        <span>
-            USER #<?= htmlspecialchars($userId) ?>
-            <span class="footer-separator">•</span>
-            SYSTEM ONLINE
-        </span>
-
-    </footer>
-
 </div>
-
-
 <script>
-
 function toggleForm(formId) {
-
     const form = document.getElementById(formId);
-
     if (!form) {
         return;
     }
-
     form.classList.toggle('is-open');
 }
-
 </script>
-
 </body>
 </html>

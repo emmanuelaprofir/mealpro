@@ -98,201 +98,81 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 
 <!DOCTYPE html>
-
 <html lang="fr">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta
         name="viewport"
-        content="width=device-width, initial-scale=1.0"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     >
-
     <title>MealPro — Nouvel ingrédient</title>
-    <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+    <link rel="icon" type="image/svg+xml" href="../assets/img/mark.svg">
     <link
         rel="stylesheet"
-        href="../style.css"
+        href="../style.css?v=2"
     >
-
 </head>
-
-
 <body>
-
-    <div class="scanlines"></div>
-
-    <div class="grid-bg"></div>
-
-
     <?php require_once '../sidebar.php'; ?>
-
-
     <main class="page-with-sidebar ingredient-form-page">
-
-
-        <!-- HEADER -->
-
         <header>
-
-            <div>
-
-                <p>
-                    MEALPRO / DATABASE
-                </p>
-
-                <h1>
-                    Nouvel ingrédient
-                </h1>
-
-                <p>
-                    Ajouter une donnée nutritionnelle à la base
-                </p>
-
-            </div>
-
-
-            <div class="page-status">
-
-                <span class="status-dot"></span>
-
-                DATABASE ONLINE
-
-            </div>
-
+            <a class="back" href="../ingredients.php">← Ingrédients</a>
+            <h1>Nouvel ingrédient</h1>
         </header>
-
-
-        <!-- ACTIONS -->
-
-        <div class="page-actions">
-
-            <a
-                href="../ingredients.php"
-                class="secondary-action"
-            >
-                ← Ingrédients
-            </a>
-
-            <a
-                href="../index.php"
-                class="secondary-action"
-            >
-                Dashboard
-            </a>
-
-        </div>
-
-
         <?php if ($success): ?>
-
-            <!-- SUCCESS -->
-
             <section class="form-result success-result">
-
                 <div class="result-icon">
                     ✓
                 </div>
-
                 <div>
-
-                    <span class="result-label">
-                        DATABASE / INSERT
-                    </span>
-
                     <h2>
                         Ingrédient créé avec succès
                     </h2>
-
                     <p>
-                        L'ingrédient a été ajouté à votre base de données.
+                        L'ingrédient a été ajouté à votre liste.
                     </p>
-
                 </div>
-
                 <div class="result-actions">
-
                     <a
                         href="../ingredients.php"
                         class="primary-action"
                     >
                         Voir les ingrédients
                     </a>
-
                     <a
                         href="addingredient.php"
                         class="secondary-action"
                     >
                         Ajouter un autre
                     </a>
-
                 </div>
-
             </section>
-
-
         <?php else: ?>
-
-
             <?php if ($error): ?>
-
                 <div class="dashboard-alert">
-
                     <span>
-                        ERROR
+                        Erreur
                     </span>
-
                     <?= htmlspecialchars($error) ?>
-
                 </div>
-
             <?php endif; ?>
-
-
-            <!-- FORM -->
-
             <form
                 method="POST"
                 class="ingredient-form"
             >
-
-
-                <!-- INFORMATIONS -->
-
                 <section class="form-panel">
-
                     <div class="form-panel-header">
-
                         <div>
-
-                            <span class="form-panel-code">
-                                01 / IDENTIFICATION
-                            </span>
-
                             <h2>
                                 Informations générales
                             </h2>
-
                         </div>
-
-                        <span class="panel-status">
-                            REQUIRED
-                        </span>
-
                     </div>
-
-
                     <div class="form-grid form-grid-main">
-
-
                         <div class="form-field">
-
                             <label for="name">
-                                NOM DE L'INGRÉDIENT
+                                Nom de l'ingrédient
                             </label>
-
                             <input
                                 type="text"
                                 id="name"
@@ -302,16 +182,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 placeholder="Ex : Poulet"
                                 value="<?= htmlspecialchars($_POST['name'] ?? '') ?>"
                             >
-
                         </div>
-
-
                         <div class="form-field">
-
                             <label for="measure">
-                                UNITÉ DE MESURE
+                                Unité de mesure
                             </label>
-
                             <input
                                 type="text"
                                 id="measure"
@@ -321,67 +196,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 placeholder="Ex : g, ml, pièce"
                                 value="<?= htmlspecialchars($_POST['measure'] ?? '') ?>"
                             >
-
                         </div>
-
-
                         <div class="form-field form-field-full">
-
                             <label for="description">
-                                DESCRIPTION
+                                Description
                             </label>
-
                             <textarea
                                 id="description"
                                 name="description"
                                 maxlength="255"
                                 placeholder="Description optionnelle..."
                             ><?= htmlspecialchars($_POST['description'] ?? '') ?></textarea>
-
                         </div>
-
-
                     </div>
-
                 </section>
-
-
-                <!-- NUTRITION -->
-
                 <section class="form-panel nutrition-form-panel">
-
                     <div class="form-panel-header">
-
                         <div>
-
-                            <span class="form-panel-code">
-                                02 / NUTRITION
-                            </span>
-
                             <h2>
                                 Valeurs nutritionnelles
                             </h2>
-
                         </div>
-
                         <span class="panel-status">
-                            / 100G
+                            Pour 100 unités
                         </span>
-
                     </div>
-
-
                     <div class="nutrition-form-grid">
-
-
                         <div class="nutrition-field">
-
                             <label for="g_protein_for_100m">
-                                PROTÉINES
+                                Protéines
                             </label>
-
                             <div class="input-unit">
-
                                 <input
                                     type="number"
                                     id="g_protein_for_100m"
@@ -391,22 +236,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     required
                                     value="<?= htmlspecialchars($_POST['g_protein_for_100m'] ?? '0') ?>"
                                 >
-
                                 <span>g</span>
-
                             </div>
-
                         </div>
-
-
                         <div class="nutrition-field">
-
                             <label for="k_calories_for_100m">
-                                CALORIES
+                                Calories
                             </label>
-
                             <div class="input-unit">
-
                                 <input
                                     type="number"
                                     id="k_calories_for_100m"
@@ -416,22 +253,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     required
                                     value="<?= htmlspecialchars($_POST['k_calories_for_100m'] ?? '0') ?>"
                                 >
-
                                 <span>kcal</span>
-
                             </div>
-
                         </div>
-
-
                         <div class="nutrition-field">
-
                             <label for="g_fat_for_100m">
-                                LIPIDES
+                                Lipides
                             </label>
-
                             <div class="input-unit">
-
                                 <input
                                     type="number"
                                     id="g_fat_for_100m"
@@ -441,22 +270,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     required
                                     value="<?= htmlspecialchars($_POST['g_fat_for_100m'] ?? '0') ?>"
                                 >
-
                                 <span>g</span>
-
                             </div>
-
                         </div>
-
-
                         <div class="nutrition-field">
-
                             <label for="g_saturated_fat_for_100m">
-                                ACIDES GRAS SATURÉS
+                                Acides gras saturés
                             </label>
-
                             <div class="input-unit">
-
                                 <input
                                     type="number"
                                     id="g_saturated_fat_for_100m"
@@ -466,22 +287,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     required
                                     value="<?= htmlspecialchars($_POST['g_saturated_fat_for_100m'] ?? '0') ?>"
                                 >
-
                                 <span>g</span>
-
                             </div>
-
                         </div>
-
-
                         <div class="nutrition-field">
-
                             <label for="g_fiber_for_100m">
-                                FIBRES
+                                Fibres
                             </label>
-
                             <div class="input-unit">
-
                                 <input
                                     type="number"
                                     id="g_fiber_for_100m"
@@ -491,22 +304,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     required
                                     value="<?= htmlspecialchars($_POST['g_fiber_for_100m'] ?? '0') ?>"
                                 >
-
                                 <span>g</span>
-
                             </div>
-
                         </div>
-
-
                         <div class="nutrition-field">
-
                             <label for="g_carbohydrate_for_100m">
-                                GLUCIDES
+                                Glucides
                             </label>
-
                             <div class="input-unit">
-
                                 <input
                                     type="number"
                                     id="g_carbohydrate_for_100m"
@@ -516,22 +321,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     required
                                     value="<?= htmlspecialchars($_POST['g_carbohydrate_for_100m'] ?? '0') ?>"
                                 >
-
                                 <span>g</span>
-
                             </div>
-
                         </div>
-
-
                         <div class="nutrition-field">
-
                             <label for="g_sugar_for_100m">
-                                SUCRES
+                                Sucres
                             </label>
-
                             <div class="input-unit">
-
                                 <input
                                     type="number"
                                     id="g_sugar_for_100m"
@@ -541,22 +338,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     required
                                     value="<?= htmlspecialchars($_POST['g_sugar_for_100m'] ?? '0') ?>"
                                 >
-
                                 <span>g</span>
-
                             </div>
-
                         </div>
-
-
                         <div class="nutrition-field">
-
                             <label for="g_salt_for_100m">
-                                SEL
+                                Sel
                             </label>
-
                             <div class="input-unit">
-
                                 <input
                                     type="number"
                                     id="g_salt_for_100m"
@@ -566,80 +355,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     required
                                     value="<?= htmlspecialchars($_POST['g_salt_for_100m'] ?? '0') ?>"
                                 >
-
                                 <span>g</span>
-
                             </div>
-
                         </div>
-
-
                     </div>
-
                 </section>
-
-
-                <!-- ACTIONS -->
-
                 <div class="form-submit-area">
-
-                    <div class="form-submit-info">
-
-                        <span class="status-dot"></span>
-
-                        <span>
-                            READY TO INSERT
-                        </span>
-
-                    </div>
-
-
                     <div class="form-submit-buttons">
-
                         <a
                             href="../ingredients.php"
                             class="secondary-action"
                         >
-                            ANNULER
+                            Annuler
                         </a>
-
                         <button
                             type="submit"
                             class="primary-action form-submit-button"
                         >
-                            + CRÉER L'INGRÉDIENT
+                            Créer l’ingrédient
                         </button>
-
                     </div>
-
                 </div>
-
-
             </form>
-
-
         <?php endif; ?>
-
-
-        <!-- FOOTER -->
-
-        <div class="dashboard-footer">
-
-            <span>MEALPRO CORE</span>
-
-            <span>/</span>
-
-            <span>INGREDIENT DATABASE</span>
-
-            <span class="footer-dot"></span>
-
-            <span>SESSION ACTIVE</span>
-
-        </div>
-
-
     </main>
-
 </body>
-
 </html>
