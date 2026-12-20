@@ -16,7 +16,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $password = $_POST['password'] ?? '';
 
-    if (hash_equals($correctPassword, $password)) {
+    $config = __DIR__ . '/config/gate.local.php';
+    $hash = is_file($config) && is_readable($config) ? require $config : null;
+
+    if (!is_string($hash) || $hash === '') {
+        error_log('MealPro: config/gate.local.php absent ou illisible. Exécuter bash config/setup-gate.sh.');
+        $error = 'Accès indisponible. Contactez l’administrateur.';
+    } elseif (is_string($password) && $password !== '' && strlen($password) <= 72
+        && password_verify($password, $hash)) {
 
         session_regenerate_id(true);
 
